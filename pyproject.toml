@@ -1,10 +1,11 @@
 [project]
 name = "autoresearch"
 version = "0.1.0"
-description = "Autonomous pretraining research swarm"
+description = "Autonomous pretraining research swarm + Obsidian second brain"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    # --- original autoresearch deps ---
     "kernels>=0.11.7",
     "matplotlib>=3.10.8",
     "numpy>=2.2.6",
@@ -14,7 +15,13 @@ dependencies = [
     "rustbpe>=0.1.0",
     "tiktoken>=0.11.0",
     "torch==2.9.1",
+    # --- second_brain deps ---
+    "anthropic>=0.40.0",   # Claude API with prompt caching + tool use
+    "mcp>=1.0.0",          # MCP SDK (used by mcpvault; available for future direct use)
 ]
+
+[project.scripts]
+second-brain = "second_brain.cli:main"
 
 [tool.uv.sources]
 torch = [

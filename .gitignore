@@ -21,3 +21,11 @@ dev/
 
 # Results file
 results.tsv
+
+# --- second_brain ---
+# Config lives outside the repo at ~/.config/second-brain/ — never commit it
+.env
+*.env
+second_brain/.env
+# graphify output is large and regenerable
+graphify-out/
